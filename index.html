@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة نور القرآن | إعداد المصمم مأمون السعودي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#C9A84C;--gold-light:#E8C97A;--gold-dark:#8B6914;--emerald-deep:#091A14;--cream:#F5EDD8;--cream-light:#FBF6ED}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Noto Naskh Arabic',serif;background:var(--emerald-deep);color:var(--cream);min-height:100vh;overflow-x:hidden}
+  .bg-pattern{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 20% 20%,rgba(201,168,76,.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 80%,rgba(26,74,58,.4) 0%,transparent 50%),linear-gradient(135deg,#060F0A 0%,#091A14 40%,#0A1F17 100%)}
+  .bg-pattern::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(201,168,76,.015) 40px,rgba(201,168,76,.015) 41px),repeating-linear-gradient(-45deg,transparent,transparent 40px,rgba(201,168,76,.015) 40px,rgba(201,168,76,.015) 41px)}
+  .wrapper{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:0 20px}
+  header{text-align:center;padding:50px 20px 30px}
+  .h-line{width:200px;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 20px}
+  .bismillah{font-family:'Scheherazade New',serif;font-size:clamp(2rem,5vw,3.5rem);color:var(--gold-light);text-shadow:0 0 40px rgba(201,168,76,.4);animation:glow 3s ease-in-out infinite}
+  @keyframes glow{0%,100%{text-shadow:0 0 30px rgba(201,168,76,.3)}50%{text-shadow:0 0 60px rgba(201,168,76,.6),0 0 100px rgba(201,168,76,.2)}}
+  .platform-title{font-family:'Amiri',serif;font-size:clamp(1.2rem,3vw,1.8rem);color:var(--cream);opacity:.9;margin-bottom:6px}
+  .designer-credit{font-size:.85rem;color:var(--gold);opacity:.7;letter-spacing:.1em}
+  .nav-container{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:20px 20px 30px}
+  .nav-tab{padding:10px 22px;border:1px solid rgba(201,168,76,.3);border-radius:40px;background:rgba(201,168,76,.06);color:var(--gold-light);cursor:pointer;font-family:'Noto Naskh Arabic',serif;font-size:.95rem;transition:all .3s}
+  .nav-tab:hover,.nav-tab.active{background:var(--gold);color:#091A14;border-color:var(--gold);font-weight:700;box-shadow:0 0 25px rgba(201,168,76,.35);transform:translateY(-2px)}
+  .section{display:none;animation:fadeIn .5s ease}
+  .section.active{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+  .quran-layout{display:grid;grid-template-columns:280px 1fr;gap:20px;padding-bottom:40px}
+  @media(max-width:768px){.quran-layout{grid-template-columns:1fr}}
+  .card{background:linear-gradient(145deg,rgba(26,74,58,.4),rgba(9,26,20,.6));border:1px solid rgba(201,168,76,.2);border-radius:16px;backdrop-filter:blur(20px);overflow:hidden}
+  .card-header{background:linear-gradient(90deg,rgba(201,168,76,.15),transparent);padding:16px 22px;border-bottom:1px solid rgba(201,168,76,.15)}
+  .card-title{font-family:'Amiri',serif;font-size:1.1rem;color:var(--gold-light)}
+  .card-body{padding:14px}
+  .surah-list{max-height:580px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold-dark) transparent}
+  .surah-list::-webkit-scrollbar{width:4px}
+  .surah-list::-webkit-scrollbar-thumb{background:var(--gold-dark);border-radius:2px}
+  .surah-item{display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(201,168,76,.07);transition:all .2s;border-right:3px solid transparent}
+  .surah-item:hover,.surah-item.active{background:rgba(201,168,76,.1);border-right-color:var(--gold)}
+  .surah-num{width:32px;height:32px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--gold);flex-shrink:0}
+  .surah-name{font-family:'Scheherazade New',serif;font-size:1.05rem;color:var(--cream)}
+  .surah-sub{font-size:.7rem;color:var(--gold);opacity:.75}
+  .search-wrapper{position:relative;margin-bottom:12px}
+  .search-input{width:100%;padding:10px 16px 10px 40px;background:rgba(9,26,20,.8);border:1px solid rgba(201,168,76,.25);border-radius:9px;color:var(--cream);font-family:'Noto Naskh Arabic',serif;font-size:.9rem;outline:none;transition:border-color .3s;direction:rtl}
+  .search-input::placeholder{color:rgba(245,237,216,.3)}
+  .search-input:focus{border-color:var(--gold)}
+  .search-icon{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--gold);opacity:.5}
+  .audio-player{background:linear-gradient(145deg,rgba(201,168,76,.08),rgba(26,74,58,.3));border:1px solid rgba(201,168,76,.25);border-radius:16px;padding:18px 20px;margin-bottom:16px}
+  .styled-select{background:rgba(9,26,20,.9);border:1px solid rgba(201,168,76,.3);border-radius:8px;color:var(--cream);padding:9px 14px;font-family:'Noto Naskh Arabic',serif;font-size:.88rem;cursor:pointer;width:100%;outline:none;margin-bottom:14px}
+  .styled-select option{background:#091A14}
+  .player-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .btn-play{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#091A14;font-size:1.3rem;transition:all .3s;box-shadow:0 4px 20px rgba(201,168,76,.3);flex-shrink:0}
+  .btn-play:hover{transform:scale(1.1);box-shadow:0 6px 30px rgba(201,168,76,.5)}
+  .progress-wrapper{flex:1;min-width:120px}
+  .progress-bar{width:100%;height:5px;background:rgba(201,168,76,.15);border-radius:3px;cursor:pointer;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));border-radius:3px;width:0%;transition:width .2s}
+  .time-display{font-size:.75rem;color:var(--gold);opacity:.8;margin-top:4px}
+  .btn-sm{padding:7px 14px;border:1px solid rgba(201,168,76,.35);border-radius:8px;background:transparent;color:var(--gold-light);cursor:pointer;font-family:'Noto Naskh Arabic',serif;font-size:.82rem;transition:all .25s}
+  .btn-sm:hover{background:rgba(201,168,76,.15);border-color:var(--gold)}
+  .btn-sm.on{background:rgba(201,168,76,.2);border-color:var(--gold)}
+  .toggle-row{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:12px}
+  .toggle-label{font-size:.83rem;color:var(--gold);opacity:.8}
+  .toggle{width:38px;height:20px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.3);border-radius:10px;cursor:pointer;position:relative;transition:all .3s}
+  .toggle.on{background:var(--gold-dark);border-color:var(--gold)}
+  .toggle-knob{width:14px;height:14px;background:var(--cream);border-radius:50%;position:absolute;top:2px;right:2px;transition:all .3s}
+  .toggle.on .toggle-knob{right:auto;left:2px}
+  .quran-display{background:rgba(9,26,20,.5);border:1px solid rgba(201,168,76,.15);border-radius:14px;padding:26px 22px;min-height:300px}
+  .surah-header-display{text-align:center;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid rgba(201,168,76,.15)}
+  .surah-title-ar{font-family:'Scheherazade New',serif;font-size:clamp(2rem,4vw,2.8rem);color:var(--gold-light);text-shadow:0 0 20px rgba(201,168,76,.3)}
+  .verse-text{font-family:'Scheherazade New',serif;font-size:clamp(1.4rem,2.5vw,1.9rem);line-height:2.2;color:var(--cream-light);text-align:justify;margin-bottom:4px}
+  .verse-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.25);border-radius:50%;font-size:.7rem;color:var(--gold);margin:0 3px;vertical-align:middle}
+  .verse-container{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid rgba(201,168,76,.06)}
+  .verse-tr{font-size:.88rem;color:rgba(245,237,216,.55);line-height:1.8;margin-top:6px;display:none;font-family:'Amiri',serif;font-style:italic}
+  .verse-tr.show{display:block}
+  .status-box{text-align:center;padding:40px 20px}
+  .status-icon{font-size:3rem;margin-bottom:12px}
+  .status-text{color:rgba(245,237,216,.55);font-size:.95rem;line-height:2}
+  .spinner{width:38px;height:38px;border:3px solid rgba(201,168,76,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .sec-title{font-family:'Amiri',serif;font-size:clamp(1.2rem,3vw,1.7rem);color:var(--gold-light);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .sec-title::before{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,76,.3),transparent)}
+  .sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(201,168,76,.3))}
+  .dhikr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;padding-bottom:40px}
+  .dhikr-card{background:linear-gradient(145deg,rgba(26,74,58,.4),rgba(9,26,20,.7));border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:22px;text-align:center;transition:all .3s}
+  .dhikr-card:hover{border-color:rgba(201,168,76,.45);transform:translateY(-3px);box-shadow:0 10px 35px rgba(201,168,76,.1)}
+  .dhikr-ar{font-family:'Scheherazade New',serif;font-size:clamp(1.3rem,2.5vw,2rem);color:var(--gold-light);line-height:1.9;margin-bottom:10px}
+  .dhikr-meaning{font-size:.83rem;color:rgba(245,237,216,.55);margin-bottom:10px;line-height:1.7}
+  .dhikr-times{font-size:.75rem;color:var(--gold);opacity:.7;margin-bottom:12px}
+  .dhikr-controls{display:flex;align-items:center;justify-content:center;gap:12px}
+  .cnt-btn{width:40px;height:40px;border-radius:50%;border:2px solid var(--gold);background:rgba(201,168,76,.08);color:var(--gold-light);font-size:1.3rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+  .cnt-btn:hover{background:var(--gold);color:#091A14;transform:scale(1.1)}
+  .cnt-num{font-family:'Amiri',serif;font-size:1.8rem;color:var(--gold);min-width:48px}
+  .dhikr-bar-wrap{margin-top:10px;height:4px;background:rgba(201,168,76,.1);border-radius:2px;overflow:hidden}
+  .dhikr-bar{height:100%;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));border-radius:2px;width:0%;transition:width .3s}
+  .dua-cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+  .dua-cat{padding:7px 16px;border:1px solid rgba(201,168,76,.25);border-radius:25px;background:transparent;color:var(--gold);cursor:pointer;font-family:'Noto Naskh Arabic',serif;font-size:.85rem;transition:all .25s}
+  .dua-cat:hover,.dua-cat.active{background:var(--gold);color:#091A14;border-color:var(--gold);font-weight:700}
+  .dua-list{display:flex;flex-direction:column;gap:14px;padding-bottom:40px}
+  .dua-item{background:linear-gradient(145deg,rgba(26,74,58,.35),rgba(9,26,20,.55));border:1px solid rgba(201,168,76,.18);border-radius:13px;padding:20px 22px;transition:all .3s}
+  .dua-item:hover{border-color:rgba(201,168,76,.4);box-shadow:0 5px 28px rgba(201,168,76,.08)}
+  .dua-label{font-size:.75rem;color:var(--gold);margin-bottom:10px;padding:3px 11px;background:rgba(201,168,76,.1);border-radius:15px;display:inline-block}
+  .dua-ar{font-family:'Scheherazade New',serif;font-size:clamp(1.2rem,2.2vw,1.7rem);color:var(--cream-light);line-height:2;margin-bottom:8px}
+  .dua-tr{font-size:.85rem;color:rgba(245,237,216,.55);line-height:1.8;padding-top:8px;border-top:1px solid rgba(201,168,76,.1);font-family:'Amiri',serif}
+  /* أسماء الله الحسنى */
+  .names-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;padding-bottom:40px}
+  .name-card{background:linear-gradient(145deg,rgba(26,74,58,.4),rgba(9,26,20,.7));border:1px solid rgba(201,168,76,.2);border-radius:16px;padding:22px;text-align:center;transition:all .3s}
+  .name-card:hover{border-color:rgba(201,168,76,.45);transform:translateY(-3px);box-shadow:0 10px 35px rgba(201,168,76,.1)}
+  .name-ar{font-family:'Scheherazade New',serif;font-size:clamp(1.5rem,2.5vw,2.2rem);color:var(--gold-light);line-height:1.8;margin-bottom:8px}
+  .name-trans{font-size:.9rem;color:var(--gold);opacity:.9;margin-bottom:6px}
+  .name-desc{font-size:.82rem;color:rgba(245,237,216,.6);line-height:1.7}
+  footer{text-align:center;padding:28px;border-top:1px solid rgba(201,168,76,.1);color:rgba(245,237,216,.4);font-size:.8rem;margin-top:10px}
+  footer span{color:var(--gold)}
+  .scroll-top{position:fixed;bottom:28px;left:28px;width:42px;height:42px;background:var(--gold);color:#091A14;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.1rem;cursor:pointer;box-shadow:0 4px 20px rgba(201,168,76,.4);z-index:100;opacity:0;transition:all .3s;border:none}
+  .scroll-top.visible{opacity:1}
+  .api-note{font-size:.72rem;color:rgba(201,168,76,.45);margin-top:8px}
+  a{color:var(--gold-light);text-decoration:underline}
+  a:hover{color:var(--gold-light);opacity:.8}
+</style>
+</head>
+<body>
+<div class="bg-pattern"></div>
+<div class="wrapper">
+  <header>
+    <div class="h-line"></div>
+    <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+    <div class="platform-title">🌿 منصة نور القرآن الكريم 🌿</div>
+    <div style="margin-top:5px;font-size:.78rem;color:rgba(201,168,76,.5)">قُرآن • ذِكر • دُعاء • أسماء الله الحسنى</div>
+    <div class="designer-credit">إعداد المصمم: مأمون السعودي</div>
+    <div class="h-line" style="margin-top:16px"></div>
+  </header>
+  <nav class="nav-container">
+    <button class="nav-tab active" onclick="showSec('quran',this)">📖 القرآن الكريم</button>
+    <button class="nav-tab" onclick="showSec('dhikr',this)">📿 الأذكار</button>
+    <button class="nav-tab" onclick="showSec('dua',this)">🤲 الأدعية</button>
+    <button class="nav-tab" onclick="showSec('names',this)">﷽ أسماء الله الحسنى</button> <!-- تم الاستبدال -->
+  </nav>
+  <section id="sec-quran" class="section active">
+    <div class="quran-layout">
+      <div class="card">
+        <div class="card-header"><div class="card-title">📋 فهرس السور الـ 114</div></div>
+        <div class="card-body">
+          <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="srch" placeholder="ابحث عن سورة..." oninput="filterS()">
+          </div>
+          <div class="surah-list" id="sList"></div>
+        </div>
+      </div>
+      <div>
+        <div class="audio-player">
+          <div style="font-family:'Amiri',serif;font-size:.95rem;color:var(--gold);margin-bottom:10px">🎧 اختر القارئ</div>
+          <select class="styled-select" id="rdSel" onchange="onRdChange()">
+            <option value="Alafasy_128kbps">مشاري راشد العفاسي</option>
+            <option value="Abdul_Basit_Murattal_192kbps">عبد الباسط عبد الصمد</option>
+            <option value="Abdurrahmaan_As-Sudais_192kbps">عبد الرحمن السديس</option>
+            <option value="Husary_128kbps">محمود خليل الحصري</option>
+            <option value="Menshawi_16kbps">محمد صديق المنشاوي</option>
+            <option value="Muhammad_Ayyoub_128kbps">محمد أيوب</option>
+            <option value="Maher_AlMuaiqly_128kbps">ماهر المعيقلي</option>
+            <option value="Abu_Bakr_Ash-Shaatree_128kbps">أبو بكر الشاطري</option>
+          </select>
+          <div class="player-controls">
+            <button class="btn-play" id="pBtn" onclick="togglePlay()">▶</button>
+            <div class="progress-wrapper">
+              <div class="progress-bar" onclick="seekA(event)">
+                <div class="progress-fill" id="pFill"></div>
+              </div>
+              <div class="time-display" id="tDisp">0:00 / 0:00</div>
+            </div>
+            <button class="btn-sm" id="repBtn" onclick="toggleRep()">🔁 تكرار</button>
+            <button class="btn-sm" onclick="dlA()">⬇ تحميل</button>
+          </div>
+          <audio id="qAudio" onended="onEnd()" ontimeupdate="updProg()"></audio>
+          <div id="nowP" class="api-note"></div>
+        </div>
+        <div class="toggle-row">
+          <span class="toggle-label">عرض الترجمة الإنجليزية</span>
+          <div class="toggle" id="trTgl" onclick="toggleTr()"><div class="toggle-knob"></div></div>
+        </div>
+        <div class="quran-display" id="qDisp">
+          <div class="status-box">
+            <div class="status-icon">📖</div>
+            <div class="status-text">اختر سورة من القائمة على اليسار<br><br>
+            <span style="font-size:.85rem;color:rgba(201,168,76,.5)">السور المضمّنة مباشرة (بدون إنترنت):<br>الفاتحة • يس • الرحمن • الملك • الإخلاص • الفلق • الناس • القدر • العصر • الكوثر • النصر • الكهف (مقاطع) • مريم (مقاطع)</span>
+            </div>
+          </div>
+        </div>
+        <div class="api-note">الصوت من quranicaudio.com • النص من alquran.cloud عند توفر الإنترنت</div>
+      </div>
+    </div>
+  </section>
+  <section id="sec-dhikr" class="section">
+    <div class="sec-title">📿 الأذكار اليومية</div>
+    <div class="dhikr-grid" id="dGrid"></div>
+  </section>
+  <section id="sec-dua" class="section">
+    <div class="sec-title">🤲 الأدعية المأثورة</div>
+    <div class="dua-cats" id="dCats"></div>
+    <div class="dua-list" id="dList"></div>
+  </section>
+  <!-- قسم أسماء الله الحسنى (بدلاً من قصص الأنبياء) -->
+  <section id="sec-names" class="section">
+    <div class="sec-title">﷽ أسماء الله الحسنى</div>
+    <div class="names-grid" id="namesGrid"></div>
+  </section>
+</div>
+<button class="scroll-top" id="scrTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+<footer>
+  <div style="font-family:'Scheherazade New',serif;font-size:1.4rem;margin-bottom:8px;color:var(--gold-light)">﷽</div>
+  جميع الحقوق محفوظة لـ <span>منصة نور القرآن</span> | إعداد المصمم: <span>مأمون السعودي</span>
+</footer>
+<script>
+const SURAHS=[{n:1,ar:"الفاتحة",tp:"مكية",v:7},{n:2,ar:"البقرة",tp:"مدنية",v:286},{n:3,ar:"آل عمران",tp:"مدنية",v:200},{n:4,ar:"النساء",tp:"مدنية",v:176},{n:5,ar:"المائدة",tp:"مدنية",v:120},{n:6,ar:"الأنعام",tp:"مكية",v:165},{n:7,ar:"الأعراف",tp:"مكية",v:206},{n:8,ar:"الأنفال",tp:"مدنية",v:75},{n:9,ar:"التوبة",tp:"مدنية",v:129},{n:10,ar:"يونس",tp:"مكية",v:109},{n:11,ar:"هود",tp:"مكية",v:123},{n:12,ar:"يوسف",tp:"مكية",v:111},{n:13,ar:"الرعد",tp:"مدنية",v:43},{n:14,ar:"إبراهيم",tp:"مكية",v:52},{n:15,ar:"الحجر",tp:"مكية",v:99},{n:16,ar:"النحل",tp:"مكية",v:128},{n:17,ar:"الإسراء",tp:"مكية",v:111},{n:18,ar:"الكهف",tp:"مكية",v:110},{n:19,ar:"مريم",tp:"مكية",v:98},{n:20,ar:"طه",tp:"مكية",v:135},{n:21,ar:"الأنبياء",tp:"مكية",v:112},{n:22,ar:"الحج",tp:"مدنية",v:78},{n:23,ar:"المؤمنون",tp:"مكية",v:118},{n:24,ar:"النور",tp:"مدنية",v:64},{n:25,ar:"الفرقان",tp:"مكية",v:77},{n:26,ar:"الشعراء",tp:"مكية",v:227},{n:27,ar:"النمل",tp:"مكية",v:93},{n:28,ar:"القصص",tp:"مكية",v:88},{n:29,ar:"العنكبوت",tp:"مكية",v:69},{n:30,ar:"الروم",tp:"مكية",v:60},{n:31,ar:"لقمان",tp:"مكية",v:34},{n:32,ar:"السجدة",tp:"مكية",v:30},{n:33,ar:"الأحزاب",tp:"مدنية",v:73},{n:34,ar:"سبأ",tp:"مكية",v:54},{n:35,ar:"فاطر",tp:"مكية",v:45},{n:36,ar:"يس",tp:"مكية",v:83},{n:37,ar:"الصافات",tp:"مكية",v:182},{n:38,ar:"ص",tp:"مكية",v:88},{n:39,ar:"الزمر",tp:"مكية",v:75},{n:40,ar:"غافر",tp:"مكية",v:85},{n:41,ar:"فصلت",tp:"مكية",v:54},{n:42,ar:"الشورى",tp:"مكية",v:53},{n:43,ar:"الزخرف",tp:"مكية",v:89},{n:44,ar:"الدخان",tp:"مكية",v:59},{n:45,ar:"الجاثية",tp:"مكية",v:37},{n:46,ar:"الأحقاف",tp:"مكية",v:35},{n:47,ar:"محمد",tp:"مدنية",v:38},{n:48,ar:"الفتح",tp:"مدنية",v:29},{n:49,ar:"الحجرات",tp:"مدنية",v:18},{n:50,ar:"ق",tp:"مكية",v:45},{n:51,ar:"الذاريات",tp:"مكية",v:60},{n:52,ar:"الطور",tp:"مكية",v:49},{n:53,ar:"النجم",tp:"مكية",v:62},{n:54,ar:"القمر",tp:"مكية",v:55},{n:55,ar:"الرحمن",tp:"مكية",v:78},{n:56,ar:"الواقعة",tp:"مكية",v:96},{n:57,ar:"الحديد",tp:"مدنية",v:29},{n:58,ar:"المجادلة",tp:"مدنية",v:22},{n:59,ar:"الحشر",tp:"مدنية",v:24},{n:60,ar:"الممتحنة",tp:"مدنية",v:13},{n:61,ar:"الصف",tp:"مدنية",v:14},{n:62,ar:"الجمعة",tp:"مدنية",v:11},{n:63,ar:"المنافقون",tp:"مدنية",v:11},{n:64,ar:"التغابن",tp:"مدنية",v:18},{n:65,ar:"الطلاق",tp:"مدنية",v:12},{n:66,ar:"التحريم",tp:"مدنية",v:12},{n:67,ar:"الملك",tp:"مكية",v:30},{n:68,ar:"القلم",tp:"مكية",v:52},{n:69,ar:"الحاقة",tp:"مكية",v:52},{n:70,ar:"المعارج",tp:"مكية",v:44},{n:71,ar:"نوح",tp:"مكية",v:28},{n:72,ar:"الجن",tp:"مكية",v:28},{n:73,ar:"المزمل",tp:"مكية",v:20},{n:74,ar:"المدثر",tp:"مكية",v:56},{n:75,ar:"القيامة",tp:"مكية",v:40},{n:76,ar:"الإنسان",tp:"مدنية",v:31},{n:77,ar:"المرسلات",tp:"مكية",v:50},{n:78,ar:"النبأ",tp:"مكية",v:40},{n:79,ar:"النازعات",tp:"مكية",v:46},{n:80,ar:"عبس",tp:"مكية",v:42},{n:81,ar:"التكوير",tp:"مكية",v:29},{n:82,ar:"الانفطار",tp:"مكية",v:19},{n:83,ar:"المطففين",tp:"مكية",v:36},{n:84,ar:"الانشقاق",tp:"مكية",v:25},{n:85,ar:"البروج",tp:"مكية",v:22},{n:86,ar:"الطارق",tp:"مكية",v:17},{n:87,ar:"الأعلى",tp:"مكية",v:19},{n:88,ar:"الغاشية",tp:"مكية",v:26},{n:89,ar:"الفجر",tp:"مكية",v:30},{n:90,ar:"البلد",tp:"مكية",v:20},{n:91,ar:"الشمس",tp:"مكية",v:15},{n:92,ar:"الليل",tp:"مكية",v:21},{n:93,ar:"الضحى",tp:"مكية",v:11},{n:94,ar:"الشرح",tp:"مكية",v:8},{n:95,ar:"التين",tp:"مكية",v:8},{n:96,ar:"العلق",tp:"مكية",v:19},{n:97,ar:"القدر",tp:"مكية",v:5},{n:98,ar:"البينة",tp:"مدنية",v:8},{n:99,ar:"الزلزلة",tp:"مدنية",v:8},{n:100,ar:"العاديات",tp:"مكية",v:11},{n:101,ar:"القارعة",tp:"مكية",v:11},{n:102,ar:"التكاثر",tp:"مكية",v:8},{n:103,ar:"العصر",tp:"مكية",v:3},{n:104,ar:"الهمزة",tp:"مكية",v:9},{n:105,ar:"الفيل",tp:"مكية",v:5},{n:106,ar:"قريش",tp:"مكية",v:4},{n:107,ar:"الماعون",tp:"مكية",v:7},{n:108,ar:"الكوثر",tp:"مكية",v:3},{n:109,ar:"الكافرون",tp:"مكية",v:6},{n:110,ar:"النصر",tp:"مدنية",v:3},{n:111,ar:"المسد",tp:"مكية",v:5},{n:112,ar:"الإخلاص",tp:"مكية",v:4},{n:113,ar:"الفلق",tp:"مكية",v:5},{n:114,ar:"الناس",tp:"مكية",v:6}];
+
+// ═══ EMBEDDED QURAN TEXT (مع إضافة tp) ═══
+const EMB={
+  1:{nm:"الفاتحة",tp:"مكية",vs:[
+    {n:1,ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",en:"In the name of Allah, the Entirely Merciful, the Especially Merciful."},
+    {n:2,ar:"الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ",en:"[All] praise is [due] to Allah, Lord of the worlds —"},
+    {n:3,ar:"الرَّحْمَٰنِ الرَّحِيمِ",en:"The Entirely Merciful, the Especially Merciful,"},
+    {n:4,ar:"مَالِكِ يَوْمِ الدِّينِ",en:"Sovereign of the Day of Recompense."},
+    {n:5,ar:"إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ",en:"It is You we worship and You we ask for help."},
+    {n:6,ar:"اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ",en:"Guide us to the straight path —"},
+    {n:7,ar:"صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ",en:"The path of those upon whom You have bestowed favor, not of those who have evoked [Your] anger or of those who are astray."}
+  ]},
+  18:{nm:"الكهف",tp:"مكية",vs:[
+    {n:1,ar:"الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ وَلَمْ يَجْعَل لَّهُ عِوَجًا",en:"[All] praise is [due] to Allah, who has sent down upon His Servant the Book and has not made therein any deviance."},
+    {n:2,ar:"قَيِّمًا لِّيُنذِرَ بَأْسًا شَدِيدًا مِّن لَّدُنْهُ وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ أَنَّ لَهُمْ أَجْرًا حَسَنًا",en:"[He has made it] straight, to warn of severe punishment from Him and to give good tidings to the believers who do righteous deeds that they will have a good reward."},
+    {n:10,ar:"إِذْ أَوَى الْفِتْيَةُ إِلَى الْكَهْفِ فَقَالُوا رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا",en:"[Mention] when the youths retreated to the cave and said, 'Our Lord, grant us from Yourself mercy and prepare for us from our affair right guidance.'"}
+  ]},
+  19:{nm:"مريم",tp:"مكية",vs:[
+    {n:16,ar:"وَاذْكُرْ فِي الْكِتَابِ مَرْيَمَ إِذِ انتَبَذَتْ مِنْ أَهْلِهَا مَكَانًا شَرْقِيًّا",en:"And mention in the Book [the story of] Mary, when she withdrew from her family to a place toward the east."},
+    {n:17,ar:"فَاتَّخَذَتْ مِن دُونِهِمْ حِجَابًا فَأَرْسَلْنَا إِلَيْهَا رُوحَنَا فَتَمَثَّلَ لَهَا بَشَرًا سَوِيًّا",en:"And she took, in seclusion from them, a screen. Then We sent to her Our Angel, and he represented himself to her as a well-proportioned man."},
+    {n:18,ar:"قَالَتْ إِنِّي أَعُوذُ بِالرَّحْمَٰنِ مِنكَ إِن كُنتَ تَقِيًّا",en:"She said, 'Indeed, I seek refuge in the Most Merciful from you, [so leave me], if you should be fearing of Allah.'"}
+  ]},
+  36:{nm:"يس",tp:"مكية",vs:[
+    {n:1,ar:"يس",en:"Ya, Seen."},
+    {n:2,ar:"وَالْقُرْآنِ الْحَكِيمِ",en:"By the wise Qur'an."},
+    {n:3,ar:"إِنَّكَ لَمِنَ الْمُرْسَلِينَ",en:"Indeed you, [O Muhammad], are from among the messengers,"},
+    {n:4,ar:"عَلَىٰ صِرَاطٍ مُّسْتَقِيمٍ",en:"On a straight path."},
+    {n:5,ar:"تَنزِيلَ الْعَزِيزِ الرَّحِيمِ",en:"[This is] a revelation of the Exalted in Might, the Merciful,"},
+    {n:6,ar:"لِتُنذِرَ قَوْمًا مَّا أُنذِرَ آبَاؤُهُمْ فَهُمْ غَافِلُونَ",en:"That you may warn a people whose forefathers were not warned, so they are unaware."},
+    {n:12,ar:"إِنَّا نَحْنُ نُحْيِي الْمَوْتَىٰ وَنَكْتُبُ مَا قَدَّمُوا وَآثَارَهُمْ ۚ وَكُلَّ شَيْءٍ أَحْصَيْنَاهُ فِي إِمَامٍ مُّبِينٍ",en:"Indeed, it is We who bring the dead to life and record what they have put forth and what they left behind."},
+    {n:58,ar:"سَلَامٌ قَوْلًا مِّن رَّبٍّ رَّحِيمٍ",en:"[And] 'Peace,' a word from a Merciful Lord."},
+    {n:82,ar:"إِنَّمَا أَمْرُهُ إِذَا أَرَادَ شَيْئًا أَن يَقُولَ لَهُ كُن فَيَكُونُ",en:"His command is only when He intends a thing that He says to it, 'Be,' and it is."},
+    {n:83,ar:"فَسُبْحَانَ الَّذِي بِيَدِهِ مَلَكُوتُ كُلِّ شَيْءٍ وَإِلَيْهِ تُرْجَعُونَ",en:"So exalted is He in whose hand is the realm of all things, and to Him you will be returned."}
+  ]},
+  55:{nm:"الرحمن",tp:"مكية",vs:[
+    {n:1,ar:"الرَّحْمَٰنُ",en:"The Most Merciful"},
+    {n:2,ar:"عَلَّمَ الْقُرْآنَ",en:"Taught the Qur'an,"},
+    {n:3,ar:"خَلَقَ الْإِنسَانَ",en:"Created man,"},
+    {n:4,ar:"عَلَّمَهُ الْبَيَانَ",en:"[And] taught him eloquence."},
+    {n:5,ar:"الشَّمْسُ وَالْقَمَرُ بِحُسْبَانٍ",en:"The sun and the moon follow calculated courses,"},
+    {n:6,ar:"وَالنَّجْمُ وَالشَّجَرُ يَسْجُدَانِ",en:"And the stars and trees prostrate."},
+    {n:13,ar:"فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ",en:"So which of the favors of your Lord would you deny?"},
+    {n:26,ar:"كُلُّ مَنْ عَلَيْهَا فَانٍ",en:"Everyone upon the earth will perish,"},
+    {n:27,ar:"وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ",en:"And there will remain the Face of your Lord, Owner of Majesty and Honor."},
+    {n:46,ar:"وَلِمَنْ خَافَ مَقَامَ رَبِّهِ جَنَّتَانِ",en:"But for he who has feared the position of his Lord are two gardens."},
+    {n:78,ar:"تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ",en:"Blessed is the name of your Lord, Owner of Majesty and Honor."}
+  ]},
+  67:{nm:"الملك",tp:"مكية",vs:[
+    {n:1,ar:"تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",en:"Blessed is He in whose hand is dominion, and He is over all things competent —"},
+    {n:2,ar:"الَّذِي خَلَقَ الْمَوْتَ وَالْحَيَاةَ لِيَبْلُوَكُمْ أَيُّكُمْ أَحْسَنُ عَمَلًا ۚ وَهُوَ الْعَزِيزُ الْغَفُورُ",en:"[He] who created death and life to test you [as to] which of you is best in deed."},
+    {n:3,ar:"الَّذِي خَلَقَ سَبْعَ سَمَاوَاتٍ طِبَاقًا ۖ مَّا تَرَىٰ فِي خَلْقِ الرَّحْمَٰنِ مِن تَفَاوُتٍ ۖ فَارْجِعِ الْبَصَرَ هَلْ تَرَىٰ مِن فُطُورٍ",en:"[And] who created seven heavens in layers. You do not see in the creation of the Most Merciful any inconsistency."},
+    {n:14,ar:"أَلَا يَعْلَمُ مَنْ خَلَقَ وَهُوَ اللَّطِيفُ الْخَبِيرُ",en:"Does He who created not know, while He is the Subtle, the Acquainted?"},
+    {n:30,ar:"قُلْ أَرَأَيْتُمْ إِنْ أَصْبَحَ مَاؤُكُمْ غَوْرًا فَمَن يَأْتِيكُم بِمَاءٍ مَّعِينٍ",en:"Say, 'Have you considered: if your water was to become sunken [into the earth], then who could bring you flowing water?'"}
+  ]},
+  97:{nm:"القدر",tp:"مكية",vs:[
+    {n:1,ar:"إِنَّا أَنزَلْنَاهُ فِي لَيْلَةِ الْقَدْرِ",en:"Indeed, We sent the Qur'an down during the Night of Decree."},
+    {n:2,ar:"وَمَا أَدْرَاكَ مَا لَيْلَةُ الْقَدْرِ",en:"And what can make you know what is the Night of Decree?"},
+    {n:3,ar:"لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ",en:"The Night of Decree is better than a thousand months."},
+    {n:4,ar:"تَنَزَّلُ الْمَلَائِكَةُ وَالرُّوحُ فِيهَا بِإِذْنِ رَبِّهِم مِّن كُلِّ أَمْرٍ",en:"The angels and the Spirit descend therein by permission of their Lord for every matter."},
+    {n:5,ar:"سَلَامٌ هِيَ حَتَّىٰ مَطْلَعِ الْفَجْرِ",en:"Peace it is until the emergence of dawn."}
+  ]},
+  112:{nm:"الإخلاص",tp:"مكية",vs:[
+    {n:1,ar:"قُلْ هُوَ اللَّهُ أَحَدٌ",en:"Say, 'He is Allah, [who is] One,"},
+    {n:2,ar:"اللَّهُ الصَّمَدُ",en:"Allah, the Eternal Refuge."},
+    {n:3,ar:"لَمْ يَلِدْ وَلَمْ يُولَدْ",en:"He neither begets nor is born,"},
+    {n:4,ar:"وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ",en:"Nor is there to Him any equivalent.'"}
+  ]},
+  113:{nm:"الفلق",tp:"مكية",vs:[
+    {n:1,ar:"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ",en:"Say, 'I seek refuge in the Lord of daybreak"},
+    {n:2,ar:"مِن شَرِّ مَا خَلَقَ",en:"From the evil of that which He created"},
+    {n:3,ar:"وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ",en:"And from the evil of darkness when it settles"},
+    {n:4,ar:"وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ",en:"And from the evil of the blowers in knots"},
+    {n:5,ar:"وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",en:"And from the evil of an envier when he envies.'"}
+  ]},
+  114:{nm:"الناس",tp:"مكية",vs:[
+    {n:1,ar:"قُلْ أَعُوذُ بِرَبِّ النَّاسِ",en:"Say, 'I seek refuge in the Lord of mankind,"},
+    {n:2,ar:"مَلِكِ النَّاسِ",en:"The Sovereign of mankind."},
+    {n:3,ar:"إِلَٰهِ النَّاسِ",en:"The God of mankind,"},
+    {n:4,ar:"مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ",en:"From the evil of the retreating whisperer —"},
+    {n:5,ar:"الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ",en:"Who whispers [evil] into the breasts of mankind —"},
+    {n:6,ar:"مِنَ الْجِنَّةِ وَالنَّاسِ",en:"From among the jinn and mankind.'"}
+  ]},
+  103:{nm:"العصر",tp:"مكية",vs:[
+    {n:1,ar:"وَالْعَصْرِ",en:"By time,"},
+    {n:2,ar:"إِنَّ الْإِنسَانَ لَفِي خُسْرٍ",en:"Indeed, mankind is in loss,"},
+    {n:3,ar:"إِلَّا الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ وَتَوَاصَوْا بِالْحَقِّ وَتَوَاصَوْا بِالصَّبْرِ",en:"Except for those who have believed and done righteous deeds and advised each other to truth and advised each other to patience."}
+  ]},
+  108:{nm:"الكوثر",tp:"مكية",vs:[
+    {n:1,ar:"إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ",en:"Indeed, We have granted you, [O Muhammad], al-Kawthar."},
+    {n:2,ar:"فَصَلِّ لِرَبِّكَ وَانْحَرْ",en:"So pray to your Lord and sacrifice [to Him alone]."},
+    {n:3,ar:"إِنَّ شَانِئَكَ هُوَ الْأَبْتَرُ",en:"Indeed, your enemy is the one cut off."}
+  ]},
+  110:{nm:"النصر",tp:"مدنية",vs:[
+    {n:1,ar:"إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ",en:"When the victory of Allah has come and the conquest,"},
+    {n:2,ar:"وَرَأَيْتَ النَّاسَ يَدْخُلُونَ فِي دِينِ اللَّهِ أَفْوَاجًا",en:"And you see the people entering into the religion of Allah in multitudes,"},
+    {n:3,ar:"فَسَبِّحْ بِحَمْدِ رَبِّكَ وَاسْتَغْفِرْهُ ۚ إِنَّهُ كَانَ تَوَّابًا",en:"Then exalt [Him] with praise of your Lord and ask forgiveness of Him. Indeed, He is ever Accepting of repentance."}
+  ]}
+};
+
+// ═══ STATE ═══
+let curN=null,curRd='Alafasy_128kbps',isPlay=false,isRep=false,showTr=false;
+let ayahMode=false;          // true إذا كنا نستخدم وضع الآيات المنفردة (everyayah)
+let currentAyahIndex=0;      // الآية الحالية في وضع الآيات
+let surahAyahsCount=0;       // عدد آيات السورة الحالية
+const audio=document.getElementById('qAudio');
+const dCounts=[];
+
+// ═══ INIT ═══
+function init(){
+  renderSList();renderDhikr();renderDCats();renderDuas(curDCat);renderNames();
+  window.addEventListener('scroll',()=>document.getElementById('scrTop').classList.toggle('visible',scrollY>300));
+}
+
+function showSec(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ═══ SURAH LIST ═══
+function renderSList(f=''){
+  document.getElementById('sList').innerHTML=SURAHS.filter(s=>s.ar.includes(f)||String(s.n).includes(f)).map(s=>`
+    <div class="surah-item ${curN===s.n?'active':''}" onclick="loadS(${s.n})">
+      <div class="surah-num">${s.n}</div>
+      <div><div class="surah-name">${s.ar}</div><div class="surah-sub">${s.tp} · ${s.v} آية</div></div>
+    </div>`).join('');
+}
+function filterS(){renderSList(document.getElementById('srch').value.trim())}
+
+// ═══ LOAD SURAH ═══
+async function loadS(num){
+  curN=num;
+  renderSList(document.getElementById('srch').value.trim());
+  const disp=document.getElementById('qDisp');
+  const sName=SURAHS[num-1].ar;
+  disp.innerHTML=`<div class="status-box"><div class="spinner"></div><div class="status-text">جارٍ تحميل سورة ${sName}...</div></div>`;
+
+  // Try embedded
+  if(EMB[num]){renderFromData(EMB[num],num);setAudio(num);return;}
+
+  // Try API with timeout
+  try{
+    const ctrl=new AbortController();
+    const tid=setTimeout(()=>ctrl.abort(),7000);
+    const [r1,r2]=await Promise.all([
+      fetch(`https://api.alquran.cloud/v1/surah/${num}`,{signal:ctrl.signal}),
+      fetch(`https://api.alquran.cloud/v1/surah/${num}/en.asad`,{signal:ctrl.signal})
+    ]);
+    clearTimeout(tid);
+    if(!r1.ok)throw new Error();
+    const d1=await r1.json(), d2=await r2.json();
+    if(d1.code!==200)throw new Error();
+    renderFromData({
+      nm:d1.data.name,
+      tp:d1.data.revelationType==='Meccan'?'مكية':'مدنية',
+      vs:d1.data.ayahs.map((a,i)=>({n:a.numberInSurah,ar:a.text,en:d2.data.ayahs[i]?.text||''}))
+    },num);
+  }catch(e){
+    disp.innerHTML=`<div class="status-box">
+      <div class="status-icon">🌐</div>
+      <div class="status-text">
+        <strong style="color:var(--gold-light);font-size:1.1rem">سورة ${sName}</strong><br><br>
+        تعذّر تحميل النص — يمكنك قراءتها على:<br><br>
+        <a href="https://quran.com/${num}" target="_blank">📖 quran.com — سورة ${sName}</a><br><br>
+        <a href="https://islamway.net/quran/recitations" target="_blank">🎧 islamway.net للاستماع</a><br><br>
+        <span style="font-size:.78rem;opacity:.6">السور المضمّنة بدون إنترنت: الفاتحة، يس، الرحمن، الملك، الإخلاص، الفلق، الناس، القدر، العصر، الكوثر، النصر، الكهف، مريم (مقاطع)</span>
+      </div></div>`;
+  }
+  setAudio(num);
+}
+
+function renderFromData(data,num){
+  const hasBism=num!==1&&num!==9;
+  let h=`<div class="surah-header-display">
+    <div class="surah-title-ar">${data.nm||'سورة '+SURAHS[num-1].ar}</div>
+    <div style="font-size:.82rem;color:var(--gold);margin-top:5px;opacity:.8">${data.tp||''} · ${data.vs.length} آية</div>
+  </div>
+  ${hasBism?`<div style="text-align:center;font-family:'Scheherazade New',serif;font-size:1.9rem;color:var(--gold-light);margin-bottom:22px">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>`:''}`;
+  data.vs.forEach(v=>{
+    h+=`<div class="verse-container">
+      <div class="verse-text">${v.ar} <span class="verse-num">${v.n}</span></div>
+      ${v.en?`<div class="verse-tr ${showTr?'show':''}">${v.en}</div>`:''}
+    </div>`;
+  });
+  document.getElementById('qDisp').innerHTML=h;
+  document.getElementById('nowP').textContent=`♪ سورة ${SURAHS[num-1].ar} — ${document.getElementById('rdSel').selectedOptions[0].text}`;
+  surahAyahsCount=data.vs.length;
+}
+
+// ═══ AUDIO — كامل السورة مع خطة احتياطية للآيات المنفردة ═══
+function getReciterFolder(reciterValue) {
+  // تحويل اسم القارئ إلى صيغة المجلد في quranicaudio.com (أحرف صغيرة، مع الاحتفاظ باللاحقة)
+  return reciterValue.toLowerCase();
+}
+
+function setAudio(num){
+  const n3=String(num).padStart(3,'0');
+  const reciterFolder=getReciterFolder(curRd);
+  
+  // أولاً: محاولة تحميل ملف السورة كاملاً من quranicaudio.com
+  const fullSurahUrl=`https://download.quranicaudio.com/quran/${reciterFolder}/${n3}.mp3`;
+  
+  // تعطيل الوضع الاحتياطي مؤقتاً
+  ayahMode=false;
+  audio.src=fullSurahUrl;
+  audio.load();
+  
+  // مراقبة فشل التحميل للتبديل إلى وضع الآيات
+  audio.onerror=()=>{
+    console.log('فشل تحميل السورة كاملة، التبديل إلى وضع الآيات المنفردة');
+    ayahMode=true;
+    currentAyahIndex=0;
+    // نبدأ بالآية الأولى
+    playAyahByIndex(num, 0);
+  };
+  
+  // في حالة النجاح، إعادة تعيين onerror
+  audio.oncanplaythrough=()=>{
+    audio.onerror=null;
+  };
+  
+  isPlay=false;
+  document.getElementById('pBtn').textContent='▶';
+}
+
+function playAyahByIndex(surahNum, ayahIndex){
+  const ayahNumber=ayahIndex+1; // الآيات تبدأ من 1
+  const n3=String(surahNum).padStart(3,'0');
+  const a3=String(ayahNumber).padStart(3,'0');
+  audio.src=`https://everyayah.com/data/${curRd}/${n3}${a3}.mp3`;
+  audio.load();
+  audio.play().catch(()=>{}); // قد يفشل بسبب سياسات الأمان، لكننا نحاول
+}
+
+function togglePlay(){
+  if(!curN){alert('اختر سورة أولاً');return;}
+  if(isPlay){
+    audio.pause();
+    document.getElementById('pBtn').textContent='▶';
+  }else{
+    audio.play().catch(()=>{
+      // إذا فشل التشغيل في الوضع العادي، ربما نحتاج إلى تفعيل وضع الآيات
+      if(!ayahMode){
+        ayahMode=true;
+        currentAyahIndex=0;
+        playAyahByIndex(curN, 0);
+      }
+    });
+    document.getElementById('pBtn').textContent='⏸';
+  }
+  isPlay=!isPlay;
+}
+
+function onRdChange(){
+  curRd=document.getElementById('rdSel').value;
+  if(curN)setAudio(curN);
+}
+
+function updProg(){
+  if(audio.duration){
+    document.getElementById('pFill').style.width=(audio.currentTime/audio.duration*100)+'%';
+    document.getElementById('tDisp').textContent=ft(audio.currentTime)+' / '+ft(audio.duration);
+  }
+}
+
+function seekA(e){
+  if(audio.duration && !ayahMode) // السعي مدعوم فقط في الوضع العادي (ملف كامل)
+    audio.currentTime=(e.offsetX/e.currentTarget.offsetWidth)*audio.duration;
+}
+
+function ft(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');}
+
+function onEnd(){
+  if(ayahMode){
+    // في وضع الآيات، انتقل إلى الآية التالية إذا كانت موجودة
+    currentAyahIndex++;
+    if(currentAyahIndex < surahAyahsCount){
+      playAyahByIndex(curN, currentAyahIndex);
+    }else{
+      // انتهت السورة
+      document.getElementById('pBtn').textContent='▶';
+      isPlay=false;
+      if(isRep){
+        // إعادة التشغيل من أول آية
+        currentAyahIndex=0;
+        playAyahByIndex(curN, 0);
+      }
+    }
+  }else{
+    // الوضع العادي (ملف كامل)
+    if(isRep){
+      audio.currentTime=0;
+      audio.play();
+    }else{
+      document.getElementById('pBtn').textContent='▶';
+      isPlay=false;
+    }
+  }
+}
+
+function toggleRep(){
+  isRep=!isRep;
+  document.getElementById('repBtn').classList.toggle('on',isRep);
+}
+
+function dlA(){
+  if(!curN){alert('اختر سورة أولاً');return;}
+  const n3=String(curN).padStart(3,'0');
+  if(ayahMode){
+    window.open(`https://everyayah.com/data/${curRd}/${n3}001.mp3`,'_blank');
+  }else{
+    const reciterFolder=getReciterFolder(curRd);
+    window.open(`https://download.quranicaudio.com/quran/${reciterFolder}/${n3}.mp3`,'_blank');
+  }
+}
+
+function toggleTr(){
+  showTr=!showTr;
+  document.getElementById('trTgl').classList.toggle('on',showTr);
+  document.querySelectorAll('.verse-tr').forEach(el=>el.classList.toggle('show',showTr));
+}
+
+// ═══ DHIKR ═══
+const DHIKR=[
+  {ar:"سُبْحَانَ اللَّهِ",m:"تنزيه الله عن كل نقص",t:33},
+  {ar:"الْحَمْدُ لِلَّهِ",m:"الثناء والشكر لله تعالى",t:33},
+  {ar:"اللَّهُ أَكْبَرُ",m:"الله أعظم من كل شيء",t:33},
+  {ar:"لَا إِلَٰهَ إِلَّا اللَّهُ",m:"إخلاص التوحيد لله وحده لا شريك له",t:100},
+  {ar:"أَسْتَغْفِرُ اللَّهَ الْعَظِيمَ",m:"طلب المغفرة من الله العظيم",t:100},
+  {ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",m:"من أحب الكلام إلى الله تعالى",t:100},
+  {ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",m:"كنز من كنوز الجنة",t:10},
+  {ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ",m:"الصلاة على النبي ﷺ",t:100},
+  {ar:"سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ",m:"أحب الكلام إلى الله من الدنيا وما فيها",t:10},
+  {ar:"بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ",m:"التبرك باسم الله الرحمن الرحيم",t:21},
+];
+DHIKR.forEach(()=>dCounts.push(0));
+function renderDhikr(){
+  document.getElementById('dGrid').innerHTML=DHIKR.map((d,i)=>`
+    <div class="dhikr-card">
+      <div class="dhikr-ar">${d.ar}</div>
+      <div class="dhikr-meaning">${d.m}</div>
+      <div class="dhikr-times">المطلوب: ${d.t} مرة</div>
+      <div class="dhikr-controls">
+        <button class="cnt-btn" onclick="rD(${i})" title="إعادة">↺</button>
+        <div class="cnt-num" id="dc${i}">0</div>
+        <button class="cnt-btn" onclick="iD(${i})" title="عدّ">＋</button>
+      </div>
+      <div class="dhikr-bar-wrap"><div class="dhikr-bar" id="db${i}"></div></div>
+    </div>`).join('');
+}
+function iD(i){
+  dCounts[i]++;
+  document.getElementById('dc'+i).textContent=dCounts[i];
+  document.getElementById('db'+i).style.width=Math.min(dCounts[i]/DHIKR[i].t*100,100)+'%';
+  if(dCounts[i]===DHIKR[i].t)setTimeout(()=>alert(`✅ ما شاء الله!\nأكملت ${DHIKR[i].t} مرة من:\n"${DHIKR[i].ar}"`),100);
+}
+function rD(i){dCounts[i]=0;document.getElementById('dc'+i).textContent=0;document.getElementById('db'+i).style.width='0%';}
+
+// ═══ DUAS ═══
+const DUAS={
+  "الصباح والمساء":[
+    {lb:"دعاء الصباح",ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",tr:"رواه مسلم — يقال صباحاً ومساءً"},
+    {lb:"دعاء المساء",ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ",tr:"رواه مسلم"},
+    {lb:"دعاء النوم",ar:"بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",tr:"رواه البخاري ومسلم"},
+    {lb:"دعاء الاستيقاظ",ar:"الْحَمْدُ لِلَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا وَإِلَيْهِ النُّشُورُ",tr:"رواه البخاري"},
+  ],
+  "الحفظ والحماية":[
+    {lb:"آية الكرسي",ar:"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ",tr:"أعظم آية في القرآن — من قرأها حفظه الله حتى الصباح"},
+    {lb:"دعاء الحفظ",ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",tr:"ثلاث مرات صباحاً ومساءً — رواه أبو داود والترمذي"},
+    {lb:"التعوذ",ar:"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",tr:"رواه مسلم"},
+  ],
+  "الرزق والفرج":[
+    {lb:"دعاء الرزق",ar:"اللَّهُمَّ اكْفِنِي بِحَلَالِكَ عَنْ حَرَامِكَ وَأَغْنِنِي بِفَضْلِكَ عَمَّنْ سِوَاكَ",tr:"رواه الترمذي وحسّنه"},
+    {lb:"دعاء ذي النون",ar:"لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",tr:"لم يدع به مكروب إلا فرّج الله عنه — رواه الترمذي"},
+    {lb:"دعاء الهم والحزن",ar:"اللَّهُمَّ إِنِّي عَبْدُكَ ابْنُ عَبْدِكَ ابْنُ أَمَتِكَ نَاصِيَتِي بِيَدِكَ مَاضٍ فِيَّ حُكْمُكَ عَدْلٌ فِيَّ قَضَاؤُكَ",tr:"رواه أحمد وصحّحه الألباني"},
+  ],
+  "بعد الصلاة":[
+    {lb:"تسبيح الصلاة",ar:"سُبْحَانَ اللَّهِ ٣٣ · الْحَمْدُ لِلَّهِ ٣٣ · اللَّهُ أَكْبَرُ ٣٣",tr:"ثم: لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير — رواه مسلم"},
+    {lb:"دعاء الإعانة",ar:"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ",tr:"رواه أبو داود وصحّحه الألباني"},
+  ],
+};
+let curDCat=Object.keys(DUAS)[0];
+function renderDCats(){
+  document.getElementById('dCats').innerHTML=Object.keys(DUAS).map(c=>`
+    <button class="dua-cat ${c===curDCat?'active':''}" onclick="selDC('${c}',this)">${c}</button>`).join('');
+}
+function selDC(c,btn){curDCat=c;document.querySelectorAll('.dua-cat').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderDuas(c);}
+function renderDuas(c){
+  document.getElementById('dList').innerHTML=DUAS[c].map(d=>`
+    <div class="dua-item">
+      <div class="dua-label">${d.lb}</div>
+      <div class="dua-ar">${d.ar}</div>
+      <div class="dua-tr">${d.tr}</div>
+    </div>`).join('');
+}
+
+// ═══ أسماء الله الحسنى (المحتوى الجديد) ═══
+const NAMES = [
+  { ar: "الرَّحْمَـٰنُ", en: "Ar-Rahman", desc: "شامل الرحمة لجميع الخلق في الدنيا" },
+  { ar: "الرَّحِيمُ", en: "Ar-Raheem", desc: "الموصولة رحمته بالمؤمنين في الآخرة" },
+  { ar: "الْمَلِكُ", en: "Al-Malik", desc: "المالك الحقيقي لجميع المخلوقات" },
+  { ar: "الْقُدُّوسُ", en: "Al-Quddus", desc: "المنزه عن كل نقص وعيب" },
+  { ar: "السَّلَامُ", en: "As-Salam", desc: "الذي سلمت ذاته من الآفات" },
+  { ar: "الْمُؤْمِنُ", en: "Al-Mu'min", desc: "الذي يمنح الأمن ويصدق وعده" },
+  { ar: "الْمُهَيْمِنُ", en: "Al-Muhaymin", desc: "الرقيب الحافظ لكل شيء" },
+  { ar: "الْعَزِيزُ", en: "Al-'Aziz", desc: "الغالب القوي الذي لا يغلب" },
+  { ar: "الْجَبَّارُ", en: "Al-Jabbar", desc: "الذي تنفذ مشيئته قهراً" },
+  { ar: "الْمُتَكَبِّرُ", en: "Al-Mutakabbir", desc: "المتعالي عن صفات الخلق" },
+  { ar: "الْخَالِقُ", en: "Al-Khaliq", desc: "المبدع لكل شيء" },
+  { ar: "الْبَارِئُ", en: "Al-Bari'", desc: "الذي خلق الخلق بقدرته" },
+  { ar: "الْمُصَوِّرُ", en: "Al-Musawwir", desc: "الذي أعطى كل شيء صورته" },
+  { ar: "الْغَفَّارُ", en: "Al-Ghaffar", desc: "كثير المغفرة للذنوب" },
+  { ar: "الْقَهَّارُ", en: "Al-Qahhar", desc: "القاهر لكل شيء" },
+  { ar: "الْوَهَّابُ", en: "Al-Wahhab", desc: "كثير العطايا بلا مقابل" },
+  { ar: "الرَّزَّاقُ", en: "Ar-Razzaq", desc: "الذي تكفل بأرزاق العباد" },
+  { ar: "الْفَتَّاحُ", en: "Al-Fattah", desc: "الحاكم بين الخلق يفتح الرحمات" },
+  { ar: "الْعَلِيمُ", en: "Al-'Aleem", desc: "الذي أحاط علمه بكل شيء" },
+  { ar: "الْقَابِضُ", en: "Al-Qabid", desc: "الذي يقبض الرزق عمن يشاء" },
+  { ar: "الْبَاسِطُ", en: "Al-Basit", desc: "الذي يوسع الرزق على من يشاء" },
+  { ar: "الْخَافِضُ", en: "Al-Khafid", desc: "الذي يخفض منزلة الكافرين" },
+  { ar: "الرَّافِعُ", en: "Ar-Rafi'", desc: "الذي يرفع المؤمنين بالطاعة" },
+  { ar: "الْمُعِزُّ", en: "Al-Mu'izz", desc: "الذي يعز من يشاء" },
+  { ar: "الْمُذِلُّ", en: "Al-Mudhill", desc: "الذي يذل من يشاء" },
+  { ar: "السَّمِيعُ", en: "As-Samee'", desc: "الذي يسمع كل الأصوات" },
+  { ar: "الْبَصِيرُ", en: "Al-Baseer", desc: "الذي يبصر كل المخلوقات" },
+  { ar: "الْحَكَمُ", en: "Al-Hakam", desc: "الحاكم العادل الذي لا معقب لحكمه" },
+  { ar: "الْعَدْلُ", en: "Al-'Adl", desc: "الذي لا يظلم أحداً" },
+  { ar: "اللَّطِيفُ", en: "Al-Lateef", desc: "الذي يلطف بعباده في التدبير" },
+  { ar: "الْخَبِيرُ", en: "Al-Khabeer", desc: "العالم بخفايا الأمور" },
+  { ar: "الْحَلِيمُ", en: "Al-Haleem", desc: "الذي يمهل ولا يعجل بالعقوبة" },
+  { ar: "الْعَظِيمُ", en: "Al-'Azeem", desc: "الذي لا يوصف لعظمته" },
+  { ar: "الْغَفُورُ", en: "Al-Ghafoor", desc: "كثير المغفرة لعباده" },
+  { ar: "الشَّكُورُ", en: "Ash-Shakoor", desc: "الذي يزيد في الثواب على القليل" },
+  { ar: "الْعَلِيُّ", en: "Al-'Aliyy", desc: "الرفيع القدر الذي لا يعتريه نقص" },
+  { ar: "الْكَبِيرُ", en: "Al-Kabeer", desc: "الذي كل شيء دونه" },
+  { ar: "الْحَفِيظُ", en: "Al-Hafeez", desc: "الذي يحفظ كل شيء بعلمه" },
+  { ar: "الْمُقِيتُ", en: "Al-Muqeet", desc: "الذي يخلق أقوات العباد" },
+  { ar: "الْحَسِيبُ", en: "Al-Haseeb", desc: "الكافي الذي يحاسب العباد" },
+  { ar: "الْجَلِيلُ", en: "Al-Jaleel", desc: "العظيم في صفاته" },
+  { ar: "الْكَرِيمُ", en: "Al-Kareem", desc: "الذي يعطي بلا حد" },
+  { ar: "الرَّقِيبُ", en: "Ar-Raqeeb", desc: "الملاحظ لأحوال العباد" },
+  { ar: "الْمُجِيبُ", en: "Al-Mujeeb", desc: "الذي يجيب دعوة من دعاه" },
+  { ar: "الْوَاسِعُ", en: "Al-Wasi'", desc: "الوسيع الغنى والعلم" },
+  { ar: "الْحَكِيمُ", en: "Al-Hakeem", desc: "الذي يحكم الأشياء بإحكام" },
+  { ar: "الْوَدُودُ", en: "Al-Wadood", desc: "المحب لعباده والمحبوب في قلوبهم" },
+  { ar: "الْمَجِيدُ", en: "Al-Majeed", desc: "الرفيع القدر العظيم البركة" },
+  { ar: "الْبَاعِثُ", en: "Al-Ba'ith", desc: "الذي يبعث الخلق بعد الموت" },
+  { ar: "الشَّهِيدُ", en: "Ash-Shaheed", desc: "الذي لا يغيب عن علمه شيء" },
+  { ar: "الْحَقُّ", en: "Al-Haqq", desc: "الذي وجوده حق ووعده حق" },
+  { ar: "الْوَكِيلُ", en: "Al-Wakeel", desc: "الذي يتوكل عليه العباد في أمورهم" },
+  { ar: "الْقَوِيُّ", en: "Al-Qawiyy", desc: "الذي لا يعجزه شيء" },
+  { ar: "الْمَتِينُ", en: "Al-Mateen", desc: "الشديد القوة الذي لا يغالب" },
+  { ar: "الْوَلِيُّ", en: "Al-Waliyy", desc: "الذي يتولى عباده بالنصر والمعونة" },
+  { ar: "الْحَمِيدُ", en: "Al-Hameed", desc: "المحمود في ذاته وأفعاله" },
+  { ar: "الْمُحْصِي", en: "Al-Muhsee", desc: "الذي أحصى كل شيء عدداً" },
+  { ar: "الْمُبْدِئُ", en: "Al-Mubdi'", desc: "الذي بدأ الخلق" },
+  { ar: "الْمُعِيدُ", en: "Al-Mu'eed", desc: "الذي يعيد الخلق بعد الموت" },
+  { ar: "الْمُحْيِي", en: "Al-Muhyee", desc: "الذي يخلق الحياة" },
+  { ar: "الْمُمِيتُ", en: "Al-Mumeet", desc: "الذي يخلق الموت" },
+  { ar: "الْحَيُّ", en: "Al-Hayy", desc: "الدائم الحياة الذي لا يموت" },
+  { ar: "الْقَيُّومُ", en: "Al-Qayyoom", desc: "القائم على كل شيء بنفسه" },
+  { ar: "الْوَاجِدُ", en: "Al-Wajid", desc: "الذي يجد كل شيء عنده" },
+  { ar: "الْمَاجِدُ", en: "Al-Majid", desc: "العظيم الكرم والجود" },
+  { ar: "الْوَاحِدُ", en: "Al-Wahid", desc: "الفرد المتوحد في ذاته" },
+  { ar: "الْأَحَدُ", en: "Al-Ahad", desc: "المنفرد بالوحدانية" },
+  { ar: "الصَّمَدُ", en: "As-Samad", desc: "المقصود في الحوائج" },
+  { ar: "الْقَادِرُ", en: "Al-Qadir", desc: "المتمكن من الفعل متى شاء" },
+  { ar: "الْمُقْتَدِرُ", en: "Al-Muqtadir", desc: "الذي يقدر على ما لا يقدر عليه غيره" },
+  { ar: "الْمُقَدِّمُ", en: "Al-Muqaddim", desc: "الذي يقدم الأشياء" },
+  { ar: "الْمُؤَخِّرُ", en: "Al-Mu'akhkhir", desc: "الذي يؤخر الأشياء" },
+  { ar: "الْأَوَّلُ", en: "Al-Awwal", desc: "الذي لا بداية لوجوده" },
+  { ar: "الْآخِرُ", en: "Al-Akhir", desc: "الذي لا نهاية لوجوده" },
+  { ar: "الظَّاهِرُ", en: "Az-Zahir", desc: "الغالب الظاهر بآياته" },
+  { ar: "الْبَاطِنُ", en: "Al-Batin", desc: "المحتجب عن الأبصار" },
+  { ar: "الْوَالِي", en: "Al-Wali", desc: "المتولي للأمر" },
+  { ar: "الْمُتَعَالِي", en: "Al-Muta'ali", desc: "المرتفع عن صفات الخلق" },
+  { ar: "الْبَرُّ", en: "Al-Barr", desc: "المحسن إلى عباده" },
+  { ar: "التَّوَّابُ", en: "At-Tawwab", desc: "كثير قبول التوبة" },
+  { ar: "الْمُنْتَقِمُ", en: "Al-Muntaqim", desc: "الذي ينزل العقاب بالظالمين" },
+  { ar: "الْعَفُوُّ", en: "Al-'Afuww", desc: "كثير العفو" },
+  { ar: "الرَّؤُوفُ", en: "Ar-Ra'oof", desc: "الشديد الرحمة" },
+  { ar: "مَالِكُ الْمُلْكِ", en: "Malik-ul-Mulk", desc: "المالك لكل شيء" },
+  { ar: "ذُو الْجَلَالِ وَالْإِكْرَامِ", en: "Dhul-Jalali wal-Ikram", desc: "صاحب العظمة والكرم" },
+  { ar: "الْمُقْسِطُ", en: "Al-Muqsit", desc: "العادل في حكمه" },
+  { ar: "الْجَامِعُ", en: "Al-Jami'", desc: "الذي يجمع الخلق ليوم القيامة" },
+  { ar: "الْغَنِيُّ", en: "Al-Ghaniyy", desc: "الغني عن الخلق" },
+  { ar: "الْمُغْنِي", en: "Al-Mughni", desc: "الذي يغني من يشاء" },
+  { ar: "الْمَانِعُ", en: "Al-Mani'", desc: "الذي يمنع البلاء" },
+  { ar: "الضَّارُّ", en: "Ad-Darr", desc: "الذي يخلق الضر" },
+  { ar: "النَّافِعُ", en: "An-Nafi'", desc: "الذي يخلق النفع" },
+  { ar: "النُّورُ", en: "An-Noor", desc: "الهادي لأوليائه" },
+  { ar: "الْهَادِي", en: "Al-Hadi", desc: "الذي يهدي عباده" },
+  { ar: "الْبَدِيعُ", en: "Al-Badi'", desc: "الذي خلق الخلق على غير مثال" },
+  { ar: "الْبَاقِي", en: "Al-Baqi", desc: "الدائم الوجود" },
+  { ar: "الْوَارِثُ", en: "Al-Warith", desc: "الذي يرث الأرض ومن عليها" },
+  { ar: "الرَّشِيدُ", en: "Ar-Rasheed", desc: "المرشد إلى الخير" },
+  { ar: "الصَّبُورُ", en: "As-Saboor", desc: "الذي لا يعاجل بالعقوبة" }
+];
+
+function renderNames(){
+  document.getElementById('namesGrid').innerHTML=NAMES.map(n=>`
+    <div class="name-card">
+      <div class="name-ar">${n.ar}</div>
+      <div class="name-trans">${n.en}</div>
+      <div class="name-desc">${n.desc}</div>
+    </div>
+  `).join('');
+}
+
+init();
+</script>
+</body>
+  </html>
